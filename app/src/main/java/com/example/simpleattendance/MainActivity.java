@@ -87,10 +87,11 @@ public class MainActivity extends AppCompatActivity implements AttendanceAdapter
                         Toast.makeText(this, "Name is required", Toast.LENGTH_SHORT).show();
                         return;
                     }
+                    Map<String, Object> data = new HashMap<>();
+                    data.put("name", name);
+                    data.put("status", status);
+
                     if (item == null) {
-                        Map<String, Object> data = new HashMap<>();
-                        data.put("name", name);
-                        data.put("status", status);
                         data.put("createdAt", FieldValue.serverTimestamp());
                         col.add(data)
                                 .addOnFailureListener(ex -> toast(ex.getMessage()));
@@ -99,9 +100,6 @@ public class MainActivity extends AppCompatActivity implements AttendanceAdapter
                             toast("Invalid document ID");
                             return;
                         }
-                        Map<String, Object> data = new HashMap<>();
-                        data.put("name", name);
-                        data.put("status", status);
                         col.document(item.getId())
                                 .update(data)
                                 .addOnFailureListener(ex -> toast(ex.getMessage()));

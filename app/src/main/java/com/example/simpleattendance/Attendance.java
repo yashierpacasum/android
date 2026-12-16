@@ -16,11 +16,6 @@ public class Attendance {
     // Required empty constructor for Firestore
     public Attendance() {}
 
-    public Attendance(String name, String status) {
-        this.name = name;
-        this.status = status;
-    }
-
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
     public String getName() { return name; }
